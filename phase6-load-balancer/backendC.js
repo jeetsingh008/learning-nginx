@@ -3,10 +3,10 @@ const net = require('net');
 const fs = require('fs');
 const path = require('path');
 const { parseRequest } = require('./parseRequest');
-const { getMimeType } = require('./mimeTypes');
+const { getMimeTypes } = require('./mimeTypes');
 
 const PORT = 9092;
-const LABEL = 'Server B';
+const LABEL = 'Server C';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const server = net.createServer((socket) => {
@@ -25,7 +25,7 @@ function handleRequest(request, socket) {
 
   fs.readFile(resolvedPath, (err, data) => {
     if (err) return sendResponse(socket, 404, 'text/plain', 'Not Found');
-    sendResponse(socket, 200, getMimeType(resolvedPath), data);
+    sendResponse(socket, 200, getMimeTypes(resolvedPath), data);
   });
 }
 

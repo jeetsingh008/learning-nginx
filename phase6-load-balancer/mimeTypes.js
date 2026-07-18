@@ -12,4 +12,4 @@ const getMimeTypes = (filepath) => {
   return types[ext] || 'application/octet-stream';
 }
 
-module.exports = {getMimeTypes};
+module.exports = { getMimeTypes };
